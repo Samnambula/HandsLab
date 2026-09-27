@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e7e1d5" />
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = window.localStorage.getItem("handslab_theme_v1"); } catch (_) {}
+        var theme = saved === "light" || saved === "dark" ? saved : "light";
+        if (saved !== "light" && saved !== "dark") {
+          try { if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark"; } catch (_) {}
+        }
+        var root = document.documentElement;
+        var background = theme === "dark" ? "#191f1c" : "#e7e1d5";
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        root.style.backgroundColor = background;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", background);
+      })();
+    </script>
+    <meta name="description" content="HandsLab | STEM-эксперименты из подручных материалов" />
+    <title>HandsLab | STEM без сложного оборудования</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

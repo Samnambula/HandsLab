@@ -1,0 +1,37 @@
+.sciencePhoto { display: block; min-width: 0; margin: 0; color: var(--ink); }
+.sciencePhotoFrame { position: relative; min-width: 0; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper); }
+.sciencePhoto--feature .sciencePhotoFrame { aspect-ratio: 4 / 3; }
+.sciencePhoto--panorama:not(.sciencePhoto--card) .sciencePhotoFrame { aspect-ratio: 3 / 1; }
+.sciencePhoto--panorama .sciencePhotoImage { object-fit: contain; }
+.sciencePhotoImage { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .22s ease; }
+.sciencePhotoImageReady { opacity: 1; }
+.sciencePhotoSkeleton, .sciencePhotoFallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; background: var(--paper); color: var(--muted, var(--ink)); text-align: center; font: 12px/1.6 Arial, Helvetica, sans-serif; }
+.sciencePhotoLoadingMark { width: 46%; max-width: 180px; height: 4px; background: var(--line); animation: science-photo-loading 1.3s ease-in-out infinite; }
+.sciencePhotoFallback { border: 1px solid var(--line); }
+.sciencePhotoFallback strong { color: var(--ink); font-size: 13px; font-weight: 600; }
+.sciencePhoto .sciencePhotoFallback p { max-width: 420px; margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.sciencePhotoCaption { padding: 10px 0 0; text-align: left; }
+.sciencePhoto .sciencePhotoDescription { margin: 0 0 5px; font-size: 12px; line-height: 1.6; color: var(--muted, var(--ink)); }
+.sciencePhoto .sciencePhotoAttribution { margin: 0; font-size: 10px; line-height: 1.7; color: var(--muted, var(--ink)); overflow-wrap: anywhere; }
+.sciencePhotoAttribution a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.sciencePhotoAttribution a:hover { color: var(--ink); }
+.sciencePhotoChanges { display: block; margin-top: 2px; }
+.sciencePhotoAttribution a:focus-visible, .sciencePhotoSource summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sciencePhotoSource { font-size: 10px; }
+.sciencePhotoSource summary { width: fit-content; max-width: 100%; cursor: pointer; color: var(--muted, var(--ink)); line-height: 1.6; }
+.sciencePhotoSource[open] .sciencePhotoAttribution { margin-top: 6px; }
+.sciencePhoto--card .sciencePhotoCaption { padding-top: 7px; }
+.expCard > .sciencePhoto { margin-bottom: 20px; }
+.expCard > .sciencePhoto .sciencePhotoFrame { border: 1px solid var(--line); }
+.expCard:has(> .sciencePhoto) { display: flex; flex-direction: column; }
+.expCard:has(> .sciencePhoto) > .expMeta { margin-top: auto; }
+.experimentPhotoIntro { margin: 24px 0; }
+.experimentPhotoIntro .sciencePhotoFrame, .experimentPhotoIntro.sciencePhoto .sciencePhotoFrame { max-height: 440px; }
+.homePhotoStory, .teacherPhotoStory { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 48px); align-items: center; margin: 34px 0; padding: 30px 0; border-top: 1px solid var(--line); }
+.homePhotoStory > *, .teacherPhotoStory > * { min-width: 0; }
+.homePhotoStory > div > h2, .teacherPhotoStory > div > h2 { margin: 14px 0; font: normal clamp(28px, 3vw, 38px)/1.15 Georgia, 'Times New Roman', serif; letter-spacing: -.03em; }
+.homePhotoStory > div > p, .teacherPhotoStory > div > p { color: var(--muted, var(--ink)); font-size: 14px; line-height: 1.75; margin: 12px 0; }
+.homePhotoStory > div > button, .teacherPhotoStory > div > button { margin-top: 10px; }
+@keyframes science-photo-loading { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+@media (max-width: 700px) { .homePhotoStory, .teacherPhotoStory { grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 26px 0; padding: 24px 0; } }
+@media (prefers-reduced-motion: reduce) { .sciencePhotoImage { transition: none; } .sciencePhotoLoadingMark { animation: none; } }

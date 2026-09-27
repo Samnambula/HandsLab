@@ -1,0 +1,100 @@
+.bridgeLab { margin-top: 28px; min-width: 0; color: var(--ink); }
+.bridgeLabHead { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 20px; }
+.bridgeLabHead h2 { font: 32px/1.15 Georgia, 'Times New Roman', serif; letter-spacing: -.025em; margin: 10px 0 0; }
+.bridgeLabHead > p { color: var(--muted); font-size: 13px; max-width: 290px; margin: 0; }
+.bridgeLabGoal { padding: 18px 20px; border: 1px solid var(--line); background: var(--paper); }
+.bridgeLabGoal > b { font-size: 12px; color: var(--green); }
+.bridgeLabGoal > p { font-size: 13px; line-height: 1.75; margin: 8px 0; }
+.bridgeLabGoal > span { font-size: 11px; color: var(--muted); }
+.bridgeLabPresets { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 20px 0; }
+.bridgeLabPresets > span { margin-right: 7px; font-size: 11px; color: var(--muted); }
+.bridgeLabPresets button { border: 1px solid var(--line); padding: 9px 12px; font-size: 11px; background: transparent; }
+.bridgeLabPresets button:hover { border-color: var(--green); background: var(--paper); }
+.bridgeLabDrawing { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.bridgeLabDrawing > svg { display: block; width: 100%; max-height: 315px; overflow: visible; }
+.bridgeLabGround, .bridgeLabDimension, .bridgeLabDivider { stroke: var(--line); stroke-width: 1; fill: none; }
+.bridgeLabDimension { stroke: var(--muted); }
+.bridgeLabSupport { stroke: var(--muted); stroke-width: 1; fill: var(--paper); }
+.bridgeLabBeam { stroke: var(--green); fill: none; transition: stroke-width .2s ease; }
+.bridgeLabBeamFailed { stroke: var(--accent); }
+.bridgeLabOriginal { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; fill: none; }
+.bridgeLabWeight { fill: var(--accent); }
+.bridgeLabLoadArrow { stroke: var(--accent); stroke-width: 2; fill: none; }
+.bridgeLabSvgText { font: 14px Arial, Helvetica, sans-serif; fill: var(--ink); }
+.bridgeLabSvgSmall { font: 12px Arial, Helvetica, sans-serif; fill: var(--muted); }
+.bridgeLabSection { fill: var(--green); }
+.bridgeLabLayer { stroke: var(--paper); stroke-width: .7; }
+.bridgeLabDrawingNote { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.bridgeLabControls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 36px; padding: 25px 0; }
+.bridgeLabControl { min-width: 0; }
+.bridgeLabControlTop { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bridgeLabControlTop label { font-size: 12px; font-weight: 600; line-height: 1.5; }
+.bridgeLabControlTop input { width: 90px; min-width: 0; flex-shrink: 0; border: 1px solid var(--line); border-radius: 0; padding: 9px 8px; background: var(--paper); font-size: 13px; }
+.bridgeLabControlTop input[aria-invalid="true"] { border-color: var(--error-line); }
+.bridgeLabControl > input[type="range"] { width: 100%; min-width: 0; margin: 17px 0 4px; accent-color: var(--green); cursor: pointer; }
+.bridgeLabControl > input[type="range"]:disabled { cursor: wait; }
+.bridgeLabRangeLabels { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }
+.bridgeLabControl > p { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 7px 0 0; }
+.bridgeLabControl > .bridgeLabFieldError { color: var(--error); }
+.bridgeLabOrientation { margin: 0; padding: 18px 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.bridgeLabOrientation legend { font-size: 12px; font-weight: 600; padding: 0 10px 0 0; }
+.bridgeLabOrientation > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.bridgeLabOrientation button { border: 1px solid var(--line); padding: 10px 18px; background: transparent; font-size: 12px; }
+.bridgeLabOrientation button[aria-pressed="true"] { color: var(--on-action); background: var(--action); border-color: var(--green); }
+.bridgeLabOrientation > p { font-size: 11px; color: var(--muted); line-height: 1.7; margin: 10px 0 0; }
+.bridgeLabRun { display: flex; align-items: center; gap: 18px; padding: 23px 0; }
+.bridgeLabRun > button { flex-shrink: 0; border-radius: 0; }
+.bridgeLabRun > p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+.bridgeLabError { padding: 15px; border: 1px solid var(--error-line); color: var(--error); font-size: 13px; background: var(--paper); }
+.bridgeLabReport { padding: 23px; border: 1px solid var(--accent); background: var(--paper); animation: bridge-lab-enter .24s ease both; }
+.bridgeLabReportPassed { border-color: var(--green); }
+.bridgeLabReportHead { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.bridgeLabReportHead h3 { font: 28px/1.2 Georgia, 'Times New Roman', serif; letter-spacing: -.02em; margin: 9px 0 0; }
+.bridgeLabResultStatus { font-size: 11px; color: var(--accent); flex-shrink: 0; }
+.bridgeLabReportPassed .bridgeLabResultStatus { color: var(--green); }
+.bridgeLabSummary { color: var(--muted); font-size: 13px; margin: 13px 0 20px; }
+.bridgeLabMetrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; }
+.bridgeLabMetrics > div { border-top: 1px solid var(--line); padding: 14px 0; }
+.bridgeLabMetrics dt { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.bridgeLabMetrics dd { margin: 8px 0 0; font-size: 19px; color: var(--green); overflow-wrap: anywhere; }
+.bridgeLabMetrics small { display: block; margin-top: 7px; font-size: 11px; color: var(--muted); }
+.bridgeLabGoalResult { padding-top: 17px; margin-top: 8px; border-top: 1px solid var(--line); }
+.bridgeLabGoalResult b { font-size: 12px; color: var(--green); }
+.bridgeLabGoalResult p { font-size: 12px; line-height: 1.7; color: var(--muted); margin: 7px 0 0; }
+.bridgeLabHistory { margin-top: 30px; min-width: 0; }
+.bridgeLabHistory h3 { font: 24px Georgia, 'Times New Roman', serif; margin: 0 0 14px; }
+.bridgeLabHistory > p { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0; }
+.bridgeLabTableWrap { overflow-x: auto; max-width: 100%; }
+.bridgeLabTableWrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bridgeLabTableWrap table { border-collapse: collapse; font-size: 11px; width: 100%; min-width: 545px; }
+.bridgeLabTableWrap caption { text-align: left; font-size: 10px; color: var(--muted); padding-bottom: 10px; }
+.bridgeLabTableWrap th, .bridgeLabTableWrap td { text-align: left; padding: 12px 9px; line-height: 1.6; border-bottom: 1px solid var(--line); }
+.bridgeLabTableWrap th { font-weight: 600; color: var(--muted); border-top: 1px solid var(--line); }
+.bridgeLabModel { margin-top: 26px; padding: 16px 0; border-top: 1px solid var(--line); }
+.bridgeLabModel summary { color: var(--green); font-size: 12px; font-weight: 600; cursor: pointer; line-height: 1.7; }
+.bridgeLabModel summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.bridgeLabModel p { font-size: 12px; color: var(--muted); line-height: 1.8; margin: 14px 0 0; }
+@keyframes bridge-lab-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) {
+  .bridgeLabHead { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .bridgeLabHead > p { max-width: none; }
+  .bridgeLabControls { gap: 23px; }
+  .bridgeLabReportHead { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 460px) {
+  .bridgeLabHead h2 { font-size: 28px; }
+  .bridgeLabGoal { padding: 15px; }
+  .bridgeLabPresets > span { flex-basis: 100%; }
+  .bridgeLabControls { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+  .bridgeLabControlTop input { width: 83px; }
+  .bridgeLabRun { align-items: stretch; flex-direction: column; gap: 12px; }
+  .bridgeLabReport { padding: 18px 14px; }
+  .bridgeLabReportHead h3 { font-size: 25px; }
+  .bridgeLabMetrics { grid-template-columns: minmax(0, 1fr); }
+  .bridgeLabOrientation button { padding: 10px 15px; }
+  .bridgeLabDrawingNote { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bridgeLabBeam, .bridgeLab button { transition: none; }
+  .bridgeLabReport { animation: none; }
+}

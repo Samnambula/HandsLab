@@ -1,0 +1,51 @@
+.resultMedia { min-width: 0; border-top: 1px solid var(--line); margin-top: 26px; padding-top: 24px; text-align: left; }
+.mediaHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; }
+.mediaHeading h3 { margin: 0; font: normal 25px/1.2 Georgia, 'Times New Roman', serif; letter-spacing: -.025em; }
+.mediaHeading > span { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.resultMedia .mediaGuidance { max-width: 690px; font-size: 13px; color: var(--muted); margin: 12px 0 18px; }
+.mediaGallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0; min-width: 0; }
+.mediaItem { min-width: 0; margin: 0; border: 1px solid var(--line); background: var(--surface); }
+.mediaVisual { display: block; width: 100%; max-height: 290px; height: auto; aspect-ratio: 4/3; object-fit: contain; background: var(--media-surface); }
+.mediaItem figcaption { padding: 14px; }
+.mediaCaption, .mediaSelectedMeta { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mediaCaption strong, .mediaSelectedMeta strong { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.mediaCaption > span, .mediaSelectedMeta > span { font-size: 11px; color: var(--muted); }
+.mediaItemActions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; }
+.mediaItemActions a { color: var(--green); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.mediaItemActions button { padding: 5px 0; background: transparent; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 7px; }
+.mediaItemActions .spinner { width: 14px; height: 14px; }
+.mediaDeleteConfirm { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; width: 100%; border-top: 1px solid var(--line); padding-top: 12px; }
+.mediaDeleteConfirm > span { flex-basis: 100%; }
+.mediaUpload { margin-top: 18px; padding: 18px; border: 1px solid var(--line); }
+.mediaInputLabel { display: block; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+.mediaUpload input[type=file] { width: 100%; max-width: 100%; min-width: 0; font-size: 12px; color: var(--muted); }
+.mediaUpload input[type=file]::file-selector-button { font: 600 12px Arial, Helvetica, sans-serif; color: var(--green); background: transparent; padding: 10px 12px; border: 1px solid var(--green); border-radius: 0; margin-right: 12px; cursor: pointer; }
+.mediaUpload input[type=file]:disabled::file-selector-button { cursor: wait; opacity: .65; }
+.resultMedia .mediaLimits { color: var(--muted); font-size: 11px; line-height: 1.65; margin: 12px 0 0; }
+.mediaSelected { display: grid; gap: 15px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mediaSelected > .mediaVisual { max-width: 480px; max-height: 250px; }
+.mediaUploadActions { display: flex; gap: 10px; flex-wrap: wrap; }
+.mediaUploadActions button { min-width: 0; }
+.mediaProgressWrap { display: grid; gap: 8px; font-size: 12px; color: var(--muted); }
+.mediaProgress { height: 5px; width: 100%; background: var(--line); overflow: hidden; }
+.mediaProgress > span { height: 100%; display: block; background: var(--green); transition: width .2s ease; }
+.resultMedia .mediaEmpty, .mediaEmpty { margin: 14px 0; color: var(--muted); font-size: 13px; }
+.mediaLoading { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+.resultMedia .mediaError, .resultMedia .mediaStatus { margin: 14px 0 0; font-size: 13px; line-height: 1.65; }
+.mediaError { color: var(--error); }
+.mediaError p { margin: 0 0 10px; }
+.mediaStatus { color: var(--green); }
+.mediaPreviewFallback { padding: 20px; font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; }
+.mediaSrOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.mediaGuestNote { margin-top: 24px; padding: 18px; border: 1px solid var(--line); text-align: left; background: var(--paper); }
+.mediaGuestNote p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.mediaGuestNote { margin: 24px 0; padding: 20px; border: 1px solid var(--line); text-align: left; }
+.doneCard .mediaGuestNote p { font-size: 14px; line-height: 1.7; margin: 0 0 16px; }
+.resultMedia .mediaGuidance, .resultMedia .mediaLimits { overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .mediaGallery { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .mediaUpload { padding: 14px; }
+  .mediaHeading h3 { font-size: 23px; }
+  .mediaUploadActions { flex-direction: column; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) { .mediaProgress > span { transition: none; } }

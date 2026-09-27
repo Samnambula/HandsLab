@@ -1,0 +1,20 @@
+.onboardingLayer { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.onboardingSpotlight { position: absolute; inset: 0; display: block; pointer-events: none; animation: onboarding-appear .2s ease both; }
+.onboardingDim { fill: var(--onboarding-dim, rgba(18, 29, 24, .46)); }
+.onboardingOutline { fill: none; stroke: var(--accent); stroke-width: 1; }
+.onboardingCard { position: fixed; pointer-events: auto; overflow-y: auto; overscroll-behavior: contain; padding: 18px; border: 1px solid var(--green); border-radius: 0; background: var(--surface); color: var(--ink); font-family: Arial, Helvetica, sans-serif; animation: onboarding-appear .2s ease both; }
+.onboardingCardHeader { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.onboardingCardHeader > span { flex-shrink: 0; color: var(--muted, var(--ink)); font-size: 11px; }
+.onboardingDismiss { background: transparent; padding: 3px 0; color: var(--muted, var(--ink)); font: 11px/1.5 Arial, Helvetica, sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+.onboardingDismiss:hover { color: var(--ink); }
+.onboardingCopy h2 { font: normal 24px/1.15 Georgia, 'Times New Roman', serif; letter-spacing: -.02em; margin: 15px 0 10px; }
+.onboardingCopy p { margin: 0; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.onboardingActions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 18px; }
+.onboardingActions .primary, .onboardingActions .secondary { font-size: 12px; padding: 10px 14px; min-height: 40px; }
+.onboardingCard button:focus-visible, .guideLauncher:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.guideLauncher { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; padding: 0; border: 1px solid var(--green); border-radius: 0; background: transparent; color: var(--green); font: normal 21px Georgia, 'Times New Roman', serif; }
+.guideLauncher:hover { color: var(--surface); background: var(--green); }
+@keyframes onboarding-appear { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .onboardingCopyContent { animation: onboarding-appear .18s ease both; } }
+@media (max-width: 380px) { .onboardingCard { padding: 15px; } .onboardingActions { gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .onboardingSpotlight, .onboardingCard, .onboardingCopyContent { animation: none; } }

@@ -1,0 +1,121 @@
+.schoolPage { min-width: 0; }
+.schoolHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 28px; }
+.schoolHead > div { min-width: 0; }
+.schoolHead h1 { font: 45px/1.12 Georgia, 'Times New Roman', serif; letter-spacing: -.035em; margin: 15px 0; max-width: 800px; }
+.schoolHead p { font-size: 14px; color: var(--muted); max-width: 720px; margin: 0; }
+.schoolHead > button { flex-shrink: 0; }
+.schoolSummary { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 0; border-top: 1px solid var(--line); padding: 18px 0; font-size: 12px; color: var(--muted); }
+.schoolSummary b { color: var(--green); font-size: 17px; margin-left: 7px; }
+.schoolTabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.schoolTabs button { background: transparent; padding: 15px 21px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.schoolTabs button:first-child { padding-left: 0; }
+.schoolTabs button.active { border-bottom-color: var(--green); color: var(--green); font-weight: 700; }
+.schoolTabs button:hover { color: var(--green); background: var(--hover); }
+.schoolContent { animation: school-enter .24s ease both; }
+.schoolContent > section + section { margin-top: 40px; }
+.schoolPanel { background: var(--surface); border: 1px solid var(--line); padding: 27px; }
+.schoolPage > .schoolPanel + .schoolPanel { margin-top: 24px; }
+.schoolPanel > h2, .schoolPanel > .schoolRow > h2 { font: 29px/1.18 Georgia, 'Times New Roman', serif; letter-spacing: -.025em; }
+.schoolSectionHead { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 22px; }
+.schoolSectionHead > div { min-width: 0; }
+.schoolSectionHead h2 { font: 29px/1.18 Georgia, 'Times New Roman', serif; letter-spacing: -.025em; margin: 0; }
+.schoolSectionHead .eyebrow + h2 { margin-top: 10px; }
+.schoolSectionHead > p { max-width: 410px; color: var(--muted); font-size: 12px; margin: 0; }
+.schoolForm { display: grid; gap: 18px; min-width: 0; }
+.schoolFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.schoolField { display: flex; flex-direction: column; align-items: stretch; gap: 8px; font-size: 12px; font-weight: 600; min-width: 0; }
+.schoolField input, .schoolField textarea, .schoolField select { width: 100%; min-width: 0; max-width: 100%; border: 1px solid var(--line); border-radius: 0; background: var(--paper); padding: 12px; min-height: 45px; line-height: 1.5; font-size: 14px; font-weight: 400; }
+.schoolField textarea { resize: vertical; }
+.schoolField select { text-overflow: ellipsis; }
+.schoolField input::placeholder, .schoolField textarea::placeholder { color: var(--muted); opacity: 1; }
+.schoolOptional { display: inline; color: var(--muted); font-size: 11px; font-weight: 400; }
+.schoolNarrow { max-width: 360px; }
+.schoolActions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; min-width: 0; }
+.schoolActions button { max-width: 100%; }
+.schoolPage .primary, .schoolPage .secondary { border-radius: 0; }
+.schoolPage button:disabled { cursor: default; }
+.schoolPage .ghost { white-space: normal; text-align: left; }
+.schoolRow { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.schoolRow > div { min-width: 0; }
+.schoolRow h3 { font: 25px/1.22 Georgia, 'Times New Roman', serif; letter-spacing: -.02em; margin: 0 0 8px; }
+.schoolRow > button, .schoolRow > .schoolStatus { flex-shrink: 0; }
+.schoolRow .eyebrow { margin-bottom: 8px; }
+.schoolList { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); list-style: none; margin: 0; padding: 0; }
+.schoolItem { border-bottom: 1px solid var(--line); padding: 24px 0; min-width: 0; }
+.schoolMeta { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
+.schoolHint { font-size: 11px; color: var(--muted); line-height: 1.7; margin: 0; }
+.schoolText { font-size: 13px; line-height: 1.75; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.schoolText b { color: var(--ink); }
+.schoolItem > .schoolMeta { margin: 6px 0 15px; }
+.schoolInvite { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 18px 0 10px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); }
+.schoolInvite > div:first-child { min-width: 0; }
+.schoolCode { display: block; font: 25px/1.4 Georgia, serif; letter-spacing: .12em; color: var(--green); user-select: all; overflow-wrap: anywhere; margin-top: 5px; }
+.schoolDetails { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.schoolDetails > summary { color: var(--green); font-size: 12px; font-weight: 600; cursor: pointer; line-height: 1.6; padding: 3px 0; }
+.schoolDetails > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.schoolDetails[open] > summary { margin-bottom: 14px; }
+.schoolRoster { list-style: none; margin: 0; padding: 0; }
+.schoolRoster li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 12px; overflow-wrap: anywhere; }
+.schoolRoster li span { color: var(--muted); }
+.schoolNotice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border: 1px solid var(--green); background: var(--surface); color: var(--green); font-size: 13px; line-height: 1.65; margin: 0 0 24px; }
+.schoolNotice p { margin: 0; }
+.schoolNotice.error { border-color: var(--error-line); color: var(--error); }
+.schoolLoading { min-height: 170px; display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); }
+.schoolEmpty { padding: 28px 22px; border: 1px solid var(--line); background: var(--surface); }
+.schoolPanel .schoolEmpty { padding: 0; border: 0; }
+.schoolEmpty h3 { font: 24px Georgia, serif; margin: 0 0 12px; }
+.schoolEmpty p { font-size: 13px; color: var(--muted); margin: 0; }
+.schoolEmpty button { margin-top: 18px; }
+.schoolStatus { display: inline-block; width: fit-content; color: var(--green); font-size: 11px; line-height: 1.5; padding: 5px 8px; border: 1px solid var(--green); }
+.schoolStatus.closed { color: var(--muted); border-color: var(--line); }
+.schoolFilters { padding: 20px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 16px; }
+.schoolObservations { margin: 15px 0 24px; display: grid; gap: 18px; }
+.schoolObservations dt { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 7px; }
+.schoolObservations dd { font-size: 13px; color: var(--muted); line-height: 1.75; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.schoolSequence { list-style-position: outside; margin: 0; padding-left: 24px; }
+.schoolSequence li { padding: 13px 0 13px 6px; border-top: 1px solid var(--line); font-size: 13px; }
+.schoolSequence li::marker { color: var(--accent); font-family: Georgia, serif; }
+.schoolSequence li > div:first-child { display: inline-flex; flex-direction: column; gap: 5px; vertical-align: middle; margin-right: 20px; max-width: 100%; }
+.schoolSequence .schoolActions { display: inline-flex; margin-top: 8px; vertical-align: middle; }
+.schoolSequence li > button { margin-top: 8px; }
+.schoolMaterials { display: flex; flex-wrap: wrap; gap: 9px; }
+.schoolMaterials .materialBadge { max-width: 100%; border-radius: 0; }
+.schoolSafety { margin-top: 18px; }
+.schoolSafety h4 { color: var(--accent); font-size: 12px; margin: 0 0 8px; }
+.schoolSafety p { color: var(--muted); font-size: 12px; line-height: 1.75; margin: 8px 0 0; }
+.schoolDelete { padding: 16px; margin-top: 18px; border: 1px solid var(--accent); background: var(--surface); }
+.schoolDelete > p { margin: 0 0 12px; color: var(--accent); font-size: 13px; }
+.schoolTableWrap { max-width: 100%; overflow-x: auto; }
+.schoolTableWrap table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.schoolTableWrap th, .schoolTableWrap td { border-bottom: 1px solid var(--line); padding: 12px; text-align: left; }
+@keyframes school-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 800px) {
+  .schoolHead, .schoolSectionHead { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .schoolHead h1 { font-size: 37px; }
+  .schoolSectionHead > p { max-width: 100%; }
+  .schoolInvite { align-items: flex-start; flex-direction: column; }
+  .schoolTabs button { padding: 13px 16px; }
+}
+@media (max-width: 520px) {
+  .schoolPage { padding-left: 18px; padding-right: 18px; }
+  .schoolHead h1 { font-size: 32px; }
+  .schoolFields { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .schoolPanel { padding: 20px 15px; }
+  .schoolSectionHead h2 { font-size: 26px; }
+  .schoolTabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .schoolTabs button, .schoolTabs button:first-child { padding: 13px 7px; text-align: left; font-size: 12px; }
+  .schoolRow { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .schoolRow h3 { font-size: 24px; }
+  .schoolActions { gap: 10px 14px; }
+  .schoolRoster li { flex-direction: column; gap: 5px; }
+  .schoolSummary { gap: 10px 19px; font-size: 11px; }
+  .schoolSummary b { font-size: 15px; }
+  .schoolLoading { align-items: flex-start; padding: 25px 0; line-height: 1.6; }
+  .schoolInvite { padding: 14px; }
+  .schoolFilters { padding: 16px; }
+  .schoolNarrow { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .schoolContent { animation: none; }
+  .schoolPage button { transition: none; }
+}

@@ -1,0 +1,101 @@
+name: HandsLab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  backend:
+    name: API tests and migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: handslab
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: handslab_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U handslab -d handslab_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgresql+psycopg://handslab:ci-only-password@127.0.0.1:5432/handslab_test
+      TEST_DATABASE_URL: postgresql+psycopg://handslab:ci-only-password@127.0.0.1:5432/handslab_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m alembic upgrade head
+      - run: python -m pytest -q
+      - run: python -m alembic check
+
+  production-image:
+    name: Full application from Docker Compose
+    needs: [frontend, backend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      POSTGRES_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and start the complete MVP from an empty database
+        run: docker compose -p handslab-ci up --build --detach --wait --wait-timeout 120
+      - name: Check the frontend and API at the same address
+        run: python3 scripts/smoke-deployment.py http://127.0.0.1:8080
+      - name: Check upload volume permissions for the non-root application user
+        run: |
+          docker compose -p handslab-ci exec -T app python -c \
+            'import os; from pathlib import Path; assert os.geteuid() != 0, "App must not run as root"; Path("/app/uploads/ci-volume-proof").write_text("handslab-ci")'
+      - name: Recreate the application and verify stored files survive
+        run: |
+          docker compose -p handslab-ci up --detach --force-recreate --no-deps --wait --wait-timeout 120 app
+          docker compose -p handslab-ci exec -T app python -c \
+            'from pathlib import Path; proof = Path("/app/uploads/ci-volume-proof"); assert proof.read_text() == "handslab-ci", "Upload volume was lost"; proof.unlink()'
+          python3 scripts/smoke-deployment.py http://127.0.0.1:8080
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose -p handslab-ci logs --no-color || true
+      - name: Remove this run's test containers and volumes
+        if: always()
+        run: docker compose -p handslab-ci down --volumes --remove-orphans
